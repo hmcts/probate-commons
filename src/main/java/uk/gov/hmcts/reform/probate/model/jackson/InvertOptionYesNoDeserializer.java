@@ -17,7 +17,7 @@ public class InvertOptionYesNoDeserializer extends JsonDeserializer<Boolean> {
         JsonToken currentToken = jsonParser.getCurrentToken();
         if (currentToken.equals(JsonToken.VALUE_STRING)) {
             String text = jsonParser.getText().trim();
-            if (NO.getDescription().equals(text)) {
+            if (NO.getDescription().equalsIgnoreCase(text)) {
                 return Boolean.TRUE;
             } else if (YES.getDescription().equalsIgnoreCase(text)) {
                 return Boolean.FALSE;
