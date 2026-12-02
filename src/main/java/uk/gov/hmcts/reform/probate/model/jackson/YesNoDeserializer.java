@@ -17,7 +17,7 @@ public class YesNoDeserializer extends JsonDeserializer<Boolean> {
         JsonToken currentToken = jsonParser.getCurrentToken();
         if (currentToken.equals(JsonToken.VALUE_STRING)) {
             String text = jsonParser.getText().trim();
-            if (YES.getDescription().equals(text)) {
+            if (YES.getDescription().equalsIgnoreCase(text)) {
                 return Boolean.TRUE;
             } else if (NO.getDescription().equalsIgnoreCase(text)) {
                 return Boolean.FALSE;

@@ -15,6 +15,7 @@ public class OptionYesNoSerializer extends JsonSerializer<Boolean> {
     public void serialize(Boolean value, JsonGenerator gen, SerializerProvider serializers) throws IOException {
         if (value == null) {
             gen.writeNull();
+            return;
         }
         gen.writeString(value ? YES.getDescription() : NO.getDescription());
     }
