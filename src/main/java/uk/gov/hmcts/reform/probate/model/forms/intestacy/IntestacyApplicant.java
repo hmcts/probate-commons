@@ -3,7 +3,7 @@ package uk.gov.hmcts.reform.probate.model.forms.intestacy;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -24,77 +24,77 @@ import java.util.Map;
 @EqualsAndHashCode(callSuper = true)
 public class IntestacyApplicant extends ProbateApplicant {
 
-    @ApiModelProperty(value = "Relationship to the deceased")
+    @Schema(description = "Relationship to the deceased")
     private String relationshipToDeceased;
 
-    @ApiModelProperty(value = "Was applicant adopted in",
-            allowableValues = OptionYesNo.Constants.ALLOWABLE_VALUES)
+    @Schema(description = "Was applicant adopted in",
+            allowableValues = {OptionYesNo.Constants.YES_VALUE, OptionYesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     @JsonProperty("adoptedIn")
     private Boolean adoptedIn;
 
-    @ApiModelProperty(value = "Was adoption in England or Wales",
-        allowableValues = OptionYesNo.Constants.ALLOWABLE_VALUES)
+    @Schema(description = "Was adoption in England or Wales",
+        allowableValues = {OptionYesNo.Constants.YES_VALUE, OptionYesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     @JsonProperty("adoptionPlace")
     private Boolean adoptionInEnglandOrWales;
 
-    @ApiModelProperty(value = "Was applicant adopted out",
-            allowableValues = OptionYesNo.Constants.ALLOWABLE_VALUES)
+    @Schema(description = "Was applicant adopted out",
+            allowableValues = {OptionYesNo.Constants.YES_VALUE, OptionYesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     @JsonProperty("adoptedOut")
     private Boolean adoptedOut;
 
-    @ApiModelProperty(value = "Was applicant parent adopted in",
-            allowableValues = OptionYesNo.Constants.ALLOWABLE_VALUES)
+    @Schema(description = "Was applicant parent adopted in",
+            allowableValues = {OptionYesNo.Constants.YES_VALUE, OptionYesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     @JsonProperty("parentAdoptedIn")
     private Boolean parentAdoptedIn;
 
-    @ApiModelProperty(value = "Was adoption in England or Wales",
-            allowableValues = OptionYesNo.Constants.ALLOWABLE_VALUES)
+    @Schema(description = "Was adoption in England or Wales",
+            allowableValues = {OptionYesNo.Constants.YES_VALUE, OptionYesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     @JsonProperty("parentAdoptionPlace")
     private Boolean parentAdoptionInEnglandOrWales;
 
-    @ApiModelProperty(value = "Was applicant parent adopted out",
-            allowableValues = OptionYesNo.Constants.ALLOWABLE_VALUES)
+    @Schema(description = "Was applicant parent adopted out",
+            allowableValues = {OptionYesNo.Constants.YES_VALUE, OptionYesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     @JsonProperty("parentAdoptedOut")
     private Boolean parentAdoptedOut;
 
-    @ApiModelProperty(value = "Was deceased adopted in",
-            allowableValues = OptionYesNo.Constants.ALLOWABLE_VALUES)
+    @Schema(description = "Was deceased adopted in",
+            allowableValues = {OptionYesNo.Constants.YES_VALUE, OptionYesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     @JsonProperty("deceasedAdoptedIn")
     private Boolean deceasedAdoptedIn;
 
-    @ApiModelProperty(value = "Was deceased adoption in England or Wales",
-            allowableValues = OptionYesNo.Constants.ALLOWABLE_VALUES)
+    @Schema(description = "Was deceased adoption in England or Wales",
+            allowableValues = {OptionYesNo.Constants.YES_VALUE, OptionYesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     @JsonProperty("deceasedAdoptionPlace")
     private Boolean deceasedAdoptionInEnglandOrWales;
 
-    @ApiModelProperty(value = "Was deceased adopted out",
-            allowableValues = OptionYesNo.Constants.ALLOWABLE_VALUES)
+    @Schema(description = "Was deceased adopted out",
+            allowableValues = {OptionYesNo.Constants.YES_VALUE, OptionYesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     @JsonProperty("deceasedAdoptedOut")
     private Boolean deceasedAdoptedOut;
 
-    @ApiModelProperty(value = "Reason spouse not applying")
+    @Schema(description = "Reason spouse not applying")
     private String spouseNotApplyingReason;
 
-    @ApiModelProperty(value = "Does the deceased have other siblings?",
-            allowableValues = OptionYesNo.Constants.ALLOWABLE_VALUES)
+    @Schema(description = "Does the deceased have other siblings?",
+            allowableValues = {OptionYesNo.Constants.YES_VALUE, OptionYesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     @JsonProperty("anyOtherWholeSiblings")
@@ -103,29 +103,29 @@ public class IntestacyApplicant extends ProbateApplicant {
     @JsonProperty("anyPredeceasedWholeSiblings")
     private String wholeBloodSiblingsDiedBeforeDeceased;
 
-    @ApiModelProperty(value = "Are all the deceased's siblings over 18?",
-            allowableValues = OptionYesNo.Constants.ALLOWABLE_VALUES)
+    @Schema(description = "Are all the deceased's siblings over 18?",
+            allowableValues = {OptionYesNo.Constants.YES_VALUE, OptionYesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     @JsonProperty("allWholeSiblingsOver18")
     private Boolean wholeBloodSiblingsOverEighteen;
 
-    @ApiModelProperty(value = "Did any of these siblings have surviving children?",
-            allowableValues = OptionYesNo.Constants.ALLOWABLE_VALUES)
+    @Schema(description = "Did any of these siblings have surviving children?",
+            allowableValues = {OptionYesNo.Constants.YES_VALUE, OptionYesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     @JsonProperty("anySurvivingWholeNiecesAndWholeNephews")
     private Boolean wholeBloodNiecesAndNephewsSurvived;
 
-    @ApiModelProperty(value = "Are all of nieces and nephews 18 or older?",
-            allowableValues = OptionYesNo.Constants.ALLOWABLE_VALUES)
+    @Schema(description = "Are all of nieces and nephews 18 or older?",
+            allowableValues = {OptionYesNo.Constants.YES_VALUE, OptionYesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     @JsonProperty("allWholeNiecesAndWholeNephewsOver18")
     private Boolean wholeBloodNiecesAndNephewsOverEighteen;
 
-    @ApiModelProperty(value = "Does the deceased have other half-siblings?",
-            allowableValues = OptionYesNo.Constants.ALLOWABLE_VALUES)
+    @Schema(description = "Does the deceased have other half-siblings?",
+            allowableValues = {OptionYesNo.Constants.YES_VALUE, OptionYesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     @JsonProperty("anyOtherHalfSiblings")
@@ -134,31 +134,31 @@ public class IntestacyApplicant extends ProbateApplicant {
     @JsonProperty("anyPredeceasedHalfSiblings")
     private String halfBloodSiblingsDiedBeforeDeceased;
 
-    @ApiModelProperty(value = "Are all the deceased's half-siblings over 18?",
-            allowableValues = OptionYesNo.Constants.ALLOWABLE_VALUES)
+    @Schema(description = "Are all the deceased's half-siblings over 18?",
+            allowableValues = {OptionYesNo.Constants.YES_VALUE, OptionYesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     @JsonProperty("allHalfSiblingsOver18")
     private Boolean halfBloodSiblingsOverEighteen;
 
-    @ApiModelProperty(value = "Did any of these half-siblings have surviving children?",
-            allowableValues = OptionYesNo.Constants.ALLOWABLE_VALUES)
+    @Schema(description = "Did any of these half-siblings have surviving children?",
+            allowableValues = {OptionYesNo.Constants.YES_VALUE, OptionYesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     @JsonProperty("anySurvivingHalfNiecesAndHalfNephews")
     private Boolean halfBloodNiecesAndNephewsSurvived;
 
-    @ApiModelProperty(value = "Are all of half-nieces and half-nephews 18 or older?",
-            allowableValues = OptionYesNo.Constants.ALLOWABLE_VALUES)
+    @Schema(description = "Are all of half-nieces and half-nephews 18 or older?",
+            allowableValues = {OptionYesNo.Constants.YES_VALUE, OptionYesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     @JsonProperty("allHalfNiecesAndHalfNephewsOver18")
     private Boolean halfBloodNiecesAndNephewsOverEighteen;
 
-    @ApiModelProperty(value = "Is applicant not required to send documents")
+    @Schema(description = "Is applicant not required to send documents")
     private Boolean notRequiredToSendDocuments;
 
-    @ApiModelProperty(value = "Do you have the same parents as deceased")
+    @Schema(description = "Do you have the same parents as deceased")
     @JsonProperty("sameParents")
     private String sameParentsAsDeceased;
 

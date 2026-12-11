@@ -3,7 +3,7 @@ package uk.gov.hmcts.reform.probate.model.forms.intestacy;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -34,23 +34,23 @@ public class IntestacyDeceased extends ProbateDeceased {
     @JsonSerialize(using = OptionYesNoSerializer.class)
     private Boolean domiciledInEnglandOrWales;
 
-    @ApiModelProperty(value = "Does the deceased have other children?",
-        allowableValues = YesNo.Constants.ALLOWABLE_VALUES)
+    @Schema(description = "Does the deceased have other children?",
+        allowableValues = {YesNo.Constants.YES_VALUE, YesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     @JsonProperty("anyOtherChildren")
     private Boolean otherChildren;
 
-    @ApiModelProperty(value = "Are all the deceased's children over 18?",
-        allowableValues = YesNo.Constants.ALLOWABLE_VALUES)
+    @Schema(description = "Are all the deceased's children over 18?",
+        allowableValues = {YesNo.Constants.YES_VALUE, YesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     @JsonProperty("allChildrenOver18")
     private Boolean allDeceasedChildrenOverEighteen;
 
     @Deprecated
-    @ApiModelProperty(value = "Did any of the deceased's children die before the deceased?",
-        allowableValues = YesNo.Constants.ALLOWABLE_VALUES)
+    @Schema(description = "Did any of the deceased's children die before the deceased?",
+        allowableValues = {YesNo.Constants.YES_VALUE, YesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     @JsonProperty("anyDeceasedChildren")
@@ -59,66 +59,66 @@ public class IntestacyDeceased extends ProbateDeceased {
     @JsonProperty("anyPredeceasedChildren")
     private String childrenDiedBeforeDeceased;
 
-    @ApiModelProperty(value = "Did any of these children have surviving children?",
-            allowableValues = YesNo.Constants.ALLOWABLE_VALUES)
+    @Schema(description = "Did any of these children have surviving children?",
+            allowableValues = {YesNo.Constants.YES_VALUE, YesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     @JsonProperty("anySurvivingGrandchildren")
     private Boolean grandChildrenSurvived;
 
-    @ApiModelProperty(
-            value = "Was your parent (deceased's child) alive at the time of deceased's death?",
-            allowableValues = YesNo.Constants.ALLOWABLE_VALUES,
-            notes = "The value stored in ccd is inverted to the value used in the frontend"
-                   + " (ccd stores was your parent dead)")
+    @Schema(
+            description = "Was your parent (deceased's child) alive at the time of deceased's death?"
+                   + " The value stored in ccd is inverted to the value used in the frontend"
+                   + " (ccd stores was your parent dead)",
+            allowableValues = {YesNo.Constants.YES_VALUE, YesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = InvertOptionYesNoDeserializer.class)
     @JsonSerialize(using = InvertOptionYesNoSerializer.class)
     @JsonProperty("childAlive")
     private Boolean childAlive;
 
-    @ApiModelProperty(value = "Are any of the deceased children under 18?",
-        allowableValues = YesNo.Constants.ALLOWABLE_VALUES)
+    @Schema(description = "Are any of the deceased children under 18?",
+        allowableValues = {YesNo.Constants.YES_VALUE, YesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     @JsonProperty("anyGrandchildrenUnder18")
     private Boolean anyDeceasedGrandchildrenUnderEighteen;
 
-    @ApiModelProperty(value = "Does the deceased have any children?",
-        allowableValues = YesNo.Constants.ALLOWABLE_VALUES)
+    @Schema(description = "Does the deceased have any children?",
+        allowableValues = {YesNo.Constants.YES_VALUE, YesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     private Boolean anyChildren;
 
-    @ApiModelProperty(value = "Does the grandchild parent have other children?",
-            allowableValues = YesNo.Constants.ALLOWABLE_VALUES)
+    @Schema(description = "Does the grandchild parent have other children?",
+            allowableValues = {YesNo.Constants.YES_VALUE, YesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     @JsonProperty("grandchildParentHasOtherChildren")
     private Boolean grandchildParentOtherChildren;
 
-    @ApiModelProperty(value = "Does the grandchild parent children are over 18?",
-            allowableValues = YesNo.Constants.ALLOWABLE_VALUES)
+    @Schema(description = "Does the grandchild parent children are over 18?",
+            allowableValues = {YesNo.Constants.YES_VALUE, YesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     @JsonProperty("grandchildParentHasAllChildrenOver18")
     private Boolean grandchildParentChildrenOverEighteen;
 
-    @ApiModelProperty(value = "Did the deceased have any living descendants?",
-            allowableValues = YesNo.Constants.ALLOWABLE_VALUES)
+    @Schema(description = "Did the deceased have any living descendants?",
+            allowableValues = {YesNo.Constants.YES_VALUE, YesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     @JsonProperty("anyLivingDescendants")
     private Boolean anyLivingDescendants;
 
-    @ApiModelProperty(value = "Is the deceased’s other parent alive?",
-            allowableValues = YesNo.Constants.ALLOWABLE_VALUES)
+    @Schema(description = "Is the deceased’s other parent alive?",
+            allowableValues = {YesNo.Constants.YES_VALUE, YesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     @JsonProperty("anyOtherParentAlive")
     private Boolean anyOtherParentAlive;
 
-    @ApiModelProperty(value = "Does the deceased have any living parents at time of death?",
-            allowableValues = YesNo.Constants.ALLOWABLE_VALUES)
+    @Schema(description = "Does the deceased have any living parents at time of death?",
+            allowableValues = {YesNo.Constants.YES_VALUE, YesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     private Boolean anyLivingParents;

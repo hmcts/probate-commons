@@ -111,7 +111,6 @@ def versions = [
         jackson           : '2.23.0',
         apacheCommons     : '3.22.0',
         hibernateValidator: '9.2.0.Final',
-        springfoxSwagger  : '3.0.0',
         springBoot        : '4.1.2',
         commonsIo         : '2.22.0',
         openfeign         : '3.8.0'
@@ -128,7 +127,7 @@ dependencies {
 
     implementation group: 'org.apache.commons', name: 'commons-lang3', version: versions.apacheCommons
     implementation group: 'org.hibernate.validator', name: 'hibernate-validator', version: versions.hibernateValidator
-    implementation group: 'io.springfox', name: 'springfox-swagger2', version: versions.springfoxSwagger
+    implementation group: 'io.swagger.core.v3', name: 'swagger-annotations', version: '3.0.0'
     implementation group: 'commons-beanutils', name: 'commons-beanutils', version: '1.11.0'
 
     testImplementation group: 'org.springframework.boot', name: 'spring-boot-starter-test', version: versions.springBoot
