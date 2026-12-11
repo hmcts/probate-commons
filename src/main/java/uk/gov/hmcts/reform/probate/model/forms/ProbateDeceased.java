@@ -110,7 +110,8 @@ public abstract class ProbateDeceased extends Deceased {
     @Schema(description = "Deceased marital status")
     private String maritalStatus;
 
-    @Schema(description = "Was Divorced in England or Wales?", allowableValues = {YesNo.Constants.YES_VALUE, YesNo.Constants.NO_VALUE})
+    @Schema(description = "Was Divorced in England or Wales?",
+            allowableValues = {YesNo.Constants.YES_VALUE, YesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     @JsonProperty("divorcePlace")

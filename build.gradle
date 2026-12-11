@@ -112,11 +112,14 @@ def versions = [
         apacheCommons     : '3.22.0',
         hibernateValidator: '9.2.0.Final',
         springBoot        : '4.1.2',
+        springFramework   : '7.0.10',
         commonsIo         : '2.22.0',
         openfeign         : '3.8.0'
 ]
 
 dependencies {
+    implementation group: 'org.springframework', name: 'spring-expression', version: versions.springFramework
+    implementation group: 'org.springframework', name: 'spring-core', version: versions.springFramework
     implementation group: 'org.projectlombok', name: 'lombok', version: versions.lombok
     implementation group: 'com.fasterxml.jackson.core', name: 'jackson-databind', version: versions.jackson
     implementation group: 'com.fasterxml.jackson.datatype', name: 'jackson-datatype-jdk8', version: versions.jackson

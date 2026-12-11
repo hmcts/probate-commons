@@ -19,7 +19,8 @@ import uk.gov.hmcts.reform.probate.model.jackson.OptionYesNoSerializer;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class PaAssets {
 
-    @Schema(description = "Was adoption in England or Wales", allowableValues = {YesNo.Constants.YES_VALUE, YesNo.Constants.NO_VALUE})
+    @Schema(description = "Was adoption in England or Wales",
+            allowableValues = {YesNo.Constants.YES_VALUE, YesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     protected Boolean assetsoverseas;
