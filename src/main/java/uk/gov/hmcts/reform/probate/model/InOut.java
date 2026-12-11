@@ -22,8 +22,6 @@ public enum InOut {
 
         public static final String OUT_VALUE = "out";
 
-        public static final String ALLOWABLE_VALUES = IN_VALUE + "," + OUT_VALUE;
-
         private Constants() {
         }
     }
