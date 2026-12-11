@@ -22,8 +22,6 @@ public enum SolsPaymentMethods {
 
         public static final String FEE_ACCOUNT_VALUE = "fee account";
 
-        public static final String ALLOWABLE_VALUES = CHEQUE_VALUE + "," + FEE_ACCOUNT_VALUE;
-
         private Constants() {
         }
     }

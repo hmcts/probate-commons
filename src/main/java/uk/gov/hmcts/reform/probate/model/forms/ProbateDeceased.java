@@ -10,7 +10,7 @@ import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateDeserializer;
 import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer;
 import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateSerializer;
 import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -107,10 +107,11 @@ public abstract class ProbateDeceased extends Deceased {
     @JsonSerialize(using = OptionYesNoSerializer.class)
     private Boolean foreignDeathCertTranslation;
 
-    @ApiModelProperty(value = "Deceased marital status")
+    @Schema(description = "Deceased marital status")
     private String maritalStatus;
 
-    @ApiModelProperty(value = "Was Divorced in England or Wales?", allowableValues = YesNo.Constants.ALLOWABLE_VALUES)
+    @Schema(description = "Was Divorced in England or Wales?",
+            allowableValues = {YesNo.Constants.YES_VALUE, YesNo.Constants.NO_VALUE})
     @JsonDeserialize(using = OptionYesNoDeserializer.class)
     @JsonSerialize(using = OptionYesNoSerializer.class)
     @JsonProperty("divorcePlace")
