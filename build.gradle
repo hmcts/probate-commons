@@ -108,7 +108,7 @@ publishing {
 
 def versions = [
         lombok            : '1.18.48',
-        jackson           : '2.23.0',
+        jackson           : '2.23.1',
         apacheCommons     : '3.22.0',
         hibernateValidator: '9.2.0.Final',
         springBoot        : '4.1.2',
