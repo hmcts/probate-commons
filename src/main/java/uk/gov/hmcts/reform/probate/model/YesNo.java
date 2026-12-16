@@ -20,8 +20,6 @@ public enum YesNo {
 
         public static final String NO_VALUE = "No";
 
-        public static final String ALLOWABLE_VALUES = YES_VALUE + "," + NO_VALUE;
-
         private Constants() {
         }
     }
