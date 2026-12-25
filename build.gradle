@@ -112,7 +112,7 @@ def versions = [
         apacheCommons     : '3.22.0',
         hibernateValidator: '9.2.0.Final',
         springBoot        : '4.1.2',
-        springFramework   : '7.0.10',
+        springFramework   : '7.1.1',
         commonsIo         : '2.22.0',
         openfeign         : '3.8.0'
 ]
